@@ -16,7 +16,7 @@ for /r "C:\ProgramData\Microsoft\Windows\WER\ReportArchive" %%f in (*%TARGET%*) 
     dir "%%f" /b >> CrashLog_Report.txt
 )
 
-:: 2. 搜尋 Application Log 中的崩潰事件 (鎖定 ScreenCapture.exe)
+:: 2. 搜尋 Application Log 中的崩潰事件 (鎖定 xxx.exe)
 echo. >> CrashLog_Report.txt
 echo [2/2] 正在讀取 Application Event Logs... >> CrashLog_Report.txt
 powershell -Command "Get-WinEvent -FilterHashtable @{LogName='Application'; Level=2} -MaxEvents 50 | Where-Object { $_.Message -like '*%TARGET%*' -or $_.Message -like '*ScreenCapture*' } | Select-Object TimeCreated, Id, Message | Format-Table -AutoSize -Wrap" >> CrashLog_Report.txt
